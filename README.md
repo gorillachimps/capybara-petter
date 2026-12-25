@@ -34,7 +34,7 @@ There is no framework, no build step and no CDN: `index.html`, one stylesheet, a
 | `petters.js`, `ranking.js` | Who plays, and in what order |
 | `abi.js` | The few ABI shapes needed, Keccak-256, namehash |
 
-**Finding petters.** The contract has no list of petters, only a total. The page starts from the roster in `config.js` and searches the event log only when the known pets don't add up to that total. `npm run roster` brings the roster up to date.
+**Finding petters.** The contract has no list of petters, only a total. The page starts from the roster in `config.js` and goes looking only when the known pets don't add up to that total. Base makes five blocks a second, too many to read them all, so it halves the time since the roster again and again, dropping every half in which the total didn't change. The work depends on how many pets are new, not on how old the roster is. `npm run roster` brings it up to date.
 
 **Attribution.** Every transaction carries the builder code `bc_4j84s978` as an [ERC-8021](https://www.erc8021.com/) suffix. Wallets that support the EIP-5792 `dataSuffix` capability attach it themselves; for the rest it is appended to the call data.
 

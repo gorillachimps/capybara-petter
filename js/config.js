@@ -32,8 +32,13 @@ export const PET_TOPIC = '0x876e4bc62fa1cbbd911754a07d57544f14e8726ba4c424359bc2
 // Everyone who had petted the capybara by this block. Visitors only search the blocks after it, so run
 // `npm run roster` now and then to bring it up to date.
 export const ROSTER = {
-  block: 42900000, // a little before the contract was deployed
-  addresses: [],
+  block: 75187910, // 25 December 2026
+  addresses: [
+    '0x549063dd3380440e2c92c9709a49b616237c0e28',
+    '0x683b067b7359ebcb3661336f1d72cd9d5798f524',
+    '0x6bd7a2443bcf663a7fcbe1b36f219797ad63e96a',
+    '0x785a2bdbed3033d3faabe265786f51763d7fba35',
+  ],
 };
 
 export const MILESTONES = [1, 10, 50, 100, 500, 1000];
