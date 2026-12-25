@@ -1,0 +1,6 @@
+# In the repo, but not part of the site
+/deploy.sh
+/generate-images.html
+/generate-screenshots.html
+/test
+/tools
