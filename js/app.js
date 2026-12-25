@@ -3,6 +3,7 @@ import { encodeString, utf8 } from './abi.js';
 import { icon, make } from './dom.js';
 import { buzz, cast, farcaster, openLink } from './farcaster.js';
 import { findNewcomers, petters, refresh } from './petters.js';
+import { splitLabel } from './ranking.js';
 import { prepare, raiseCurtain, reward } from './scene.js';
 import { pat, prime, soundOn, toggleSound } from './sound.js';
 import { load, save } from './storage.js';
@@ -37,10 +38,21 @@ function pile(count, most) {
   return element;
 }
 
+/** A name that is set smaller the longer it is, with the ending of a Basename small and free to go on a new line. */
+function nameTag({ address, label }) {
+  const [name, ending] = splitLabel(label);
+  const who = make('span', { className: 'who', title: address },
+    make('bdi', {}, name, make('wbr'), make('small', { textContent: ending })));
+  const longest = Math.max(name.length / 2 + 1, ending.length * 0.8, ...name.split(' ').map((word) => word.length));
+  who.style.setProperty('--letters', name.length + ending.length * 0.8 + (address === account?.address ? 5 : 0));
+  who.style.setProperty('--longest', longest); // has to fit on one line
+  return who;
+}
+
 function rowFor(player, index) {
   const row = make('li', { className: 'row' },
     make('span', { className: 'pos', textContent: player.rank }),
-    make('span', { className: 'who', title: player.address }, make('bdi', { textContent: player.label })),
+    nameTag(player),
     make('span', { className: 'has' }, make('b', { textContent: player.count.toLocaleString('en-US') }), player.count === 1 ? ' pet' : ' pets'));
   row.classList.toggle('me', player.address === account?.address);
   if (BATHERS[index]) {

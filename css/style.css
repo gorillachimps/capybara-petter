@@ -200,23 +200,30 @@ h2 { font: 400 clamp(38px, 4.6vw, 64px)/1.05 var(--display); letter-spacing: -.0
   padding: 13px 0; border-bottom: 2px solid rgb(255 255 255 / .28); font-size: 19px;
 }
 .pos { font: 400 19px/1 var(--display); color: var(--yuzu); }
-.who { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who { /* a letter is about .54em wide, so 1.85 of them make an em */
+  font-size: clamp(13px, (100vw - 170px) * 1.85 / var(--letters), 1em);
+  font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.who small { font-size: .8em; font-weight: 500; }
 .has b { font: 400 1.15em/1 var(--display); }
-.row.me .who::after { content: " (you)"; color: var(--yuzu); }
+.row.me:not(.bathing) .who::after, .row.me.bathing .has::after { content: " (you)"; color: var(--yuzu); font-weight: 700; }
 
 .bathing { /* the top three */
   --w: 200px;
-  grid-column: span 2; grid-row: 1; align-self: end; padding: 0 0 clamp(36px, 5vw, 72px); border: 0;
-  grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr); row-gap: 2px;
+  grid-column: span 2; grid-row: 1 / span 3; padding: 0 0 clamp(36px, 5vw, 72px); border: 0;
+  grid-template: subgrid / minmax(0, 1fr) auto auto minmax(0, 1fr); row-gap: 2px;
 }
 .bathing:nth-child(1) { --w: clamp(220px, 23vw, 316px); grid-column: 5 / 7; }
 .bathing:nth-child(2) { --w: clamp(190px, 19vw, 262px); grid-column: 3 / 5; }
 .bathing:nth-child(3) { --w: clamp(160px, 16.5vw, 226px); grid-column: 1 / 3; }
-.bathing .pos { grid-area: 2 / 2 / span 2; align-self: center; font-size: 46px; }
+.bathing .pos { grid-area: 2 / 2 / span 2; align-self: end; font-size: 46px; }
 .bathing > :not(.bather) { position: relative; z-index: 1; }
-.bathing .who { grid-area: 2 / 3; font-size: 24px; line-height: 1.3; }
-.bathing .has { grid-area: 3 / 3; line-height: 1.3; }
-.bather { position: relative; grid-area: 1 / 1 / auto / -1; justify-self: center; width: var(--w); margin-bottom: calc(var(--w) * .085 + 6px); }
+.bathing .who {
+  grid-area: 2 / 3; align-self: end; font-size: clamp(13px, 37vw / var(--longest), 24px); line-height: 1.2;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; text-wrap: balance;
+}
+.bathing .has { grid-area: 3 / 3; line-height: 1.3; white-space: nowrap; }
+.bather { position: relative; grid-area: 1 / 1 / auto / -1; align-self: end; justify-self: center; width: var(--w); margin-bottom: calc(var(--w) * .085 + 6px); }
 .face { display: block; background: 50% 0 / 100% 100% no-repeat; }
 .heart .face { aspect-ratio: 441 / 480; background-image: url("../img/bather-heart.webp"); margin: 0 4% 0 0; }
 .laugh .face { aspect-ratio: 530 / 480; background-image: url("../img/bather-laugh.webp"); margin: 0 -5%; }
@@ -339,12 +346,12 @@ dialog::backdrop { background: rgb(8 32 42 / .6); }
   .frog { right: 4%; bottom: 148px; }
   .lotus { left: 5%; bottom: 158px; }
   .row { grid-column: 1 / -1; }
-  .bathing { padding-bottom: 34px; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .bathing { padding-bottom: 34px; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
   .bathing:nth-child(1) { --w: min(40vw, 230px); }
   .bathing:nth-child(2) { --w: min(28vw, 190px); }
   .bathing:nth-child(3) { --w: min(24vw, 160px); }
   .bathing .pos { display: none; }
-  .bathing .who { grid-area: 2 / 1; max-width: 100%; font-size: 18px; }
+  .bathing .who { grid-area: 2 / 1; max-width: 100%; font-size: clamp(12px, (100vw - 56px) / 3 * 1.85 / var(--longest), 18px); }
   .bathing .has { grid-area: 3 / 1; font-size: 16px; }
 }
 
