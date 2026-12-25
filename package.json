@@ -1,0 +1,15 @@
+{
+  "name": "capybara-petter",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pet the capybara on Base. One static page and one small contract.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "roster": "node tools/roster.js"
+  }
+}
